@@ -89,4 +89,8 @@ p {
   font-weight: bold;
   margin: 0;
 }
-
+#scramble {
+  font-family: monospace;
+  font-size: 20px;
+  text-align: center;
+}

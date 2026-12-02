@@ -4,6 +4,10 @@ let tick = null;
 
 const timeText = document.querySelector("#time");
 const pad = document.querySelector("#pad");
+const scrambleText = document.querySelector("#scramble");
+
+const faces = ["R", "L", "U", "D", "F", "B"];
+const endings = ["", "'", "2"];
 
 function formatTime(ms) {
   return (ms / 1000).toFixed(2);
@@ -23,6 +27,29 @@ function stopTimer() {
   running = false;
   clearInterval(tick);
   showTime();
+  showScramble();
+}
+
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function makeScramble() {
+  let moves = [];
+  let last = "";
+  for (let i = 0; i < 20; i++) {
+    let face = pick(faces);
+    while (face === last) {
+      face = pick(faces);
+    }
+    moves.push(face + pick(endings));
+    last = face;
+  }
+  return moves.join(" ");
+}
+
+function showScramble() {
+  scrambleText.textContent = makeScramble();
 }
 
 function toggle() {
@@ -46,3 +73,5 @@ document.addEventListener("keydown", function (event) {
 pad.addEventListener("pointerdown", function () {
   toggle();
 });
+
+showScramble();
