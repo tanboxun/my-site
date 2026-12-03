@@ -1,20 +1,33 @@
-o<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Cubing Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <main>
+  <nav class="navbar navbar-expand bg-dark" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">My Cubing</a>
+    <div class="navbar-nav">
+      <a class="nav-link active" href="index.html">Home</a>
+      <a class="nav-link" href="timer.html">Timer</a>
+    </div>
+  </div> 
+</nav>
+    <main class="container" >
 
- <section class="card">  
- <h1>Rubix cube timer</h1>
+ <div class="col-md-6">
+  <section class="card h-100">  
+ <h1>Rubix cube webpage</h1>
     <p></p>
 </section>
+</div>
 
-<section class="card">
+<div class="col-md-6">
+  <section class="card h-100">
   <h2>My best times</h2>
   <div class="times">
     <div class="time-box">
@@ -26,6 +39,7 @@ o<!DOCTYPE html>
       <p class="big">8s</p>
     </div>
   </div>
+ </div>
 </section>
 
 <section class="card">
@@ -47,6 +61,12 @@ o<!DOCTYPE html>
   <h2>My cube timer</h2>
   <p><a href="timer.html">Open my cube timer</a></p>
 </section>
+
+<section class="card">
+  <h2>My favourite videos</h2>
+  <li>coming soon</li>
+</section>
+
 
 <p>I learn from <a href="https://www.worldcubeassociation.org">the World Cube Association</a>.</p>
    </main>

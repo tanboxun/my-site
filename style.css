@@ -1,6 +1,6 @@
 body {
   background-color: lightyellow;
-  font-family: Arial, sans-serif;
+  font-family: lobster, sans-serif;
   main {
   max-width: 600px;
   margin: 0 auto;
@@ -16,6 +16,7 @@ h1 {
 h2 {
   border: 2px solid black;
   color: #ff6600;
+  margin-top: 16px;
 }  
 .card {
   border: 1px solid #cccccc;
@@ -118,3 +119,8 @@ button {
   background-color: #ff6600;
   border-radius: 4px 4px 0 0;
 }
+
+.navbar {
+  background-color: darkblue;
+}
+
