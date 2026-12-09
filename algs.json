@@ -1,0 +1,5 @@
+[
+  { "name": "Sune", "moves": "R U R' U R U2 R'" },
+  { "name": "T perm", "moves": "R U R' U' R' F R2 U' R' U' R U R' F'" },
+  { "name": "Y perm", "moves": "F R U' R' U' R U R' F' R U R' U' R' F R F'" }
+]
