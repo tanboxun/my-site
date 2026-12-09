@@ -123,4 +123,6 @@ button {
 .navbar {
   background-color: darkblue;
 }
-
+* {
+  outline: 1px solid red;
+}
