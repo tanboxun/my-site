@@ -2,6 +2,7 @@ let running = false;
 let startTime = 0;
 let tick = null;
 let times = JSON.parse(localStorage.getItem("cubeTimes")) || [];
+let fileCount = 0;
 
 const timeText = document.querySelector("#time");
 const pad = document.querySelector("#pad");
@@ -10,8 +11,10 @@ const bestText = document.querySelector("#best");
 const averageText = document.querySelector("#average");
 const timeList = document.querySelector("#list");
 const chart = document.querySelector("#chart");
+const countText = document.querySelector("#count");
 const deleteButton = document.querySelector("#delete-last");
 const clearButton = document.querySelector("#clear-all");
+const downloadButton = document.querySelector("#download");
 
 const faces = ["R", "L", "U", "D", "F", "B"];
 const endings = ["", "'", "2"];
@@ -42,7 +45,17 @@ function stopTimer() {
 }
 
 function saveTimes() {
-  localStorage.setItem("cubeTimes", JSON.stringify(times));
+  localStorage.setItem("cubeTimes", JSON.stringify(times.slice(fileCount)));
+}
+
+async function loadFileTimes() {
+  let response = await fetch("times.json", { cache: "no-cache" });
+  if (response.ok) {
+    let fileTimes = await response.json();
+    fileCount = fileTimes.length;
+    times = fileTimes.concat(times);
+    showTimes();
+  }
 }
 
 function bestTime() {
@@ -76,6 +89,7 @@ function showTimes() {
     averageText.textContent = formatTime(averageOf5());
   }
 
+  countText.textContent = fileCount + " from your file, " + (times.length - fileCount) + " from this device";
   timeList.innerHTML = "";
   for (let t of times) {
     let item = document.createElement("li");
@@ -149,18 +163,29 @@ pad.addEventListener("pointerdown", function () {
 });
 
 deleteButton.addEventListener("click", function () {
-  times.pop();
-  saveTimes();
-  showTimes();
-});
-
-clearButton.addEventListener("click", function () {
-  if (confirm("Delete all your times?")) {
-    times = [];
+  if (times.length > fileCount) {
+    times.pop();
     saveTimes();
     showTimes();
   }
 });
 
+clearButton.addEventListener("click", function () {
+  if (confirm("Delete the times on this device? The times in your file stay.")) {
+    times = times.slice(0, fileCount);
+    saveTimes();
+    showTimes();
+  }
+});
+
+downloadButton.addEventListener("click", function () {
+  let file = new Blob([JSON.stringify(times)], { type: "application/json" });
+  let link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "times.json";
+  link.click();
+});
+
 showScramble();
 showTimes();
+loadFileTimes();
