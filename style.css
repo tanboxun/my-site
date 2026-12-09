@@ -1,28 +1,58 @@
-body {
-  background-color: lightyellow;
-  font-family: lobster, sans-serif;
-  main {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 16px;
-  background-color: white;
+:root {
+  --main: #1d3557;
+  --accent: #f77f00;
+  --page: #f1f4f9;
+  --box: #ffffff;
+  --text: #1f2933;
+  --heading: #1d3557;
+  --soft: #e3e8f0;
 }
+body {
+  background-color: var(--page);
+  color: var(--text);
+  font-family: "Trebuchet MS", sans-serif;
+}
+
 h1 {
-  color: darkblue;
-  font-size: 36px;
+  color: var(--heading);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
   text-align: center;
 }
 
 h2 {
-  border: 2px solid black;
-  color: #ff6600;
-  margin-top: 16px;
-}  
+  color: var(--heading);
+  font-size: 1.3rem;
+  margin-top: 24px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+main {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
 .card {
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
+  background-color: var(--box);
+  color: var(--text);
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+a {
+  color: var(--heading);
+}
+
+a:hover {
+  color: var(--accent);
 }
 
 .times {
@@ -35,7 +65,7 @@ h2 {
   flex: 1;
   min-width: 120px;
   text-align: center;
-  background-color: #f2f2f2;
+  background-color: var(--soft);
   border-radius: 8px;
   padding: 8px;
 }
@@ -49,63 +79,50 @@ h2 {
 code {
   font-family: monospace;
   font-size: 18px;
-  background-color: #f2f2f2;
+  background-color: var(--soft);
   padding: 2px 6px;
   border-radius: 4px;
-}
-
-a {
-  color: #0066cc;
-}
-
-a:hover {
-  color: #ff0000;
-}
-p {
-  line-height: 1.6;
-}
-
-@media (max-width: 500px) {
-  h1 {
-    font-size: 26px;
-  }
+  color: var(--heading);
 }
 
 #pad {
-  background-color: darkblue;
+  background-color: var(--main);
   color: white;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 40px 16px;
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   touch-action: manipulation;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  margin-bottom: 16px;
 }
 
 #time {
   font-family: monospace;
-  font-size: 64px;
+  font-size: clamp(3.5rem, 14vw, 6rem);
   font-weight: bold;
   margin: 0;
 }
+
 #scramble {
   font-family: monospace;
   font-size: 20px;
   text-align: center;
 }
-  margin-bottom: 16px;
-button {
-  font-size: 16px;
-  padding: 8px 12px;
-  border-radius: 8px;
-}
 
 #list {
   font-family: monospace;
   font-size: 18px;
+  list-style-position: inside;
+  padding-left: 0;
 }
+
 #chart {
   display: flex;
   align-items: flex-end;
@@ -116,13 +133,63 @@ button {
 
 .bar {
   flex: 1;
-  background-color: #ff6600;
+  background-color: var(--accent);
   border-radius: 4px 4px 0 0;
 }
 
 .navbar {
-  background-color: darkblue;
+  background-color: var(--main);
 }
-* {
-  outline: 1px solid red;
+
+.hero {
+  background-color: var(--main);
+  color: white;
+  border-radius: 12px;
+  padding: 32px 24px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding-bottom: 24px;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .timer-page .navbar,
+  .timer-page h1 {
+    display: none;
+  }
+
+  .timer-page .col-md-7,
+  .timer-page .col-md-5 {
+    width: 100%;
+  }
+
+  #pad {
+    min-height: 80vh;
+  }
+}
+
+#chart:empty::before {
+  content: "Your chart shows up after your first solve.";
+  margin: auto;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #10151f;
+    --box: #1b2230;
+    --text: #e4e8ee;
+    --heading: #9cc2ff;
+    --soft: #273044;
+    --bs-body-bg: var(--box);
+    --bs-body-color: var(--text);
+    color-scheme: dark;
+  }
 }

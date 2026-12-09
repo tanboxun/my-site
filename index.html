@@ -8,67 +8,66 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-  <nav class="navbar navbar-expand bg-dark" data-bs-theme="dark">
-  <div class="container">
-    <a class="navbar-brand" href="index.html">My Cubing</a>
-    <div class="navbar-nav">
-      <a class="nav-link active" href="index.html">Home</a>
-      <a class="nav-link" href="timer.html">Timer</a>
-    </div>
-  </div> 
-</nav>
-    <main class="container" >
+    <nav class="navbar navbar-expand" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">My Cubing</a>
+        <div class="navbar-nav">
+          <a class="nav-link active" href="index.html">Home</a>
+          <a class="nav-link" href="timer.html">Timer</a>
+        </div>
+      </div>
+    </nav>
+    <main class="container">
+      <header class="hero">
+        <h1>My Cubing</h1>
+        <p>My times, my favourite algorithms and my own cube timer.</p>
+        <a class="btn btn-light" href="timer.html">Open my timer</a>
+      </header>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <section class="card h-100">
+            <h2>My best times</h2>
+            <div class="times">
+              <div class="time-box">
+                <p class="big">30s</p>
+                <p>3x3 cube</p>
+              </div>
+              <div class="time-box">
+                <p class="big">8s</p>
+                <p>2x2 cube</p>
+              </div>
+            </div>
+          </section>
+        </div>
 
- <div class="col-md-6">
-  <section class="card h-100">  
- <h1>Rubix cube webpage</h1>
-    <p></p>
-</section>
-</div>
+        <div class="col-md-6">
+          <section class="card h-100">
+            <h2>How I solve</h2>
+            <ol>
+              <li>Make the cross</li>
+              <li>Solve the first two layers</li>
+              <li>Finish the last layer</li>
+            </ol>
+          </section>
+        </div>
 
-<div class="col-md-6">
-  <section class="card h-100">
-  <h2>My best times</h2>
-  <div class="times">
-    <div class="time-box">
-      <p>3x3 cube</p>
-       <p class="big">30s</p>
-    </di>
-    <div class="time-box">
-      <p>2x2 cube</p>
-      <p class="big">8s</p>
-    </div>
-  </div>
- </div>
-</section>
-
-<section class="card">
-  <h2>How I solve</h2>
-  <ol>
-    <li>Make the cross</li>
-    <li>Solve the first two layers</li>
-    <li>Finish the last layer</li>
-  </ol>
-</section>
-
-<section class="card">
-  <h2>My favourite algorithms</h2>
-  <p>Sune: <code>R U R' U R U2 R'</code></p>
-  <p>T perm: <code>R U R' U' R' F R2 U' R' U' R U R' F'</code></p>
-</section>
-
-<section class="card">
-  <h2>My cube timer</h2>
-  <p><a href="timer.html">Open my cube timer</a></p>
-</section>
-
-<section class="card">
-  <h2>My favourite videos</h2>
-  <li>coming soon</li>
-</section>
-
-
-<p>I learn from <a href="https://www.worldcubeassociation.org">the World Cube Association</a>.</p>
-   </main>
- </body>
+        <div class="col-md-6">
+          <section class="card h-100">
+            <h2>My favourite algorithms</h2>
+            <p>Sune: <code>R U R' U R U2 R'</code></p>
+            <p>T perm: <code>R U R' U' R' F R2 U' R' U' R U R' F'</code></p>
+          </section>
+        </div>
+        <div class="col-md-6">
+          <section class="card h-100">
+            <h2>My cube timer</h2>
+            <p><a href="timer.html">Open my cube timer</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="container">
+      <p>I learn from <a href="https://www.worldcubeassociation.org">the World Cube Association</a>.</p>
+    </footer>
+  </body>
 </html>
