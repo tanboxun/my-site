@@ -1,8 +1,26 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR-API-KEY",
+  authDomain: "YOUR-PROJECT.firebaseapp.com",
+  projectId: "YOUR-PROJECT",
+  storageBucket: "YOUR-PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR-SENDER-ID",
+  appId: "YOUR-APP-ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const timesCollection = collection(db, "times");
+
 let running = false;
 let startTime = 0;
 let tick = null;
-let times = JSON.parse(localStorage.getItem("cubeTimes")) || [];
-let fileCount = 0;
+let times = [];
+let timeDocs = [];
 
 const timeText = document.querySelector("#time");
 const pad = document.querySelector("#pad");
@@ -11,10 +29,14 @@ const bestText = document.querySelector("#best");
 const averageText = document.querySelector("#average");
 const timeList = document.querySelector("#list");
 const chart = document.querySelector("#chart");
-const countText = document.querySelector("#count");
+const statusText = document.querySelector("#status");
 const deleteButton = document.querySelector("#delete-last");
 const clearButton = document.querySelector("#clear-all");
 const downloadButton = document.querySelector("#download");
+const emailBox = document.querySelector("#email");
+const passwordBox = document.querySelector("#password");
+const signInButton = document.querySelector("#sign-in");
+const signOutButton = document.querySelector("#sign-out");
 
 const faces = ["R", "L", "U", "D", "F", "B"];
 const endings = ["", "'", "2"];
@@ -38,23 +60,19 @@ function stopTimer() {
   clearInterval(tick);
   let ms = Date.now() - startTime;
   timeText.textContent = formatTime(ms);
-  times.push(ms);
-  saveTimes();
-  showTimes();
+  saveTime(ms);
   showScramble();
 }
 
-function saveTimes() {
-  localStorage.setItem("cubeTimes", JSON.stringify(times.slice(fileCount)));
-}
-
-async function loadFileTimes() {
-  let response = await fetch("times.json", { cache: "no-cache" });
-  if (response.ok) {
-    let fileTimes = await response.json();
-    fileCount = fileTimes.length;
-    times = fileTimes.concat(times);
-    showTimes();
+async function saveTime(ms) {
+  if (auth.currentUser === null) {
+    statusText.textContent = "Not signed in, so that time was not saved.";
+    return;
+  }
+  try {
+    await addDoc(timesCollection, { ms: ms, at: Date.now() });
+  } catch (error) {
+    statusText.textContent = "Could not save: " + error.code;
   }
 }
 
@@ -89,7 +107,6 @@ function showTimes() {
     averageText.textContent = formatTime(averageOf5());
   }
 
-  countText.textContent = fileCount + " from your file, " + (times.length - fileCount) + " from this device";
   timeList.innerHTML = "";
   for (let t of times) {
     let item = document.createElement("li");
@@ -149,6 +166,9 @@ function toggle() {
 }
 
 document.addEventListener("keydown", function (event) {
+  if (event.target.tagName === "INPUT") {
+    return;
+  }
   if (event.code === "Space") {
     event.preventDefault();
     if (event.repeat) {
@@ -162,19 +182,25 @@ pad.addEventListener("pointerdown", function () {
   toggle();
 });
 
-deleteButton.addEventListener("click", function () {
-  if (times.length > fileCount) {
-    times.pop();
-    saveTimes();
-    showTimes();
+deleteButton.addEventListener("click", async function () {
+  if (timeDocs.length > 0) {
+    try {
+      await deleteDoc(timeDocs[timeDocs.length - 1].ref);
+    } catch (error) {
+      statusText.textContent = "Could not delete: " + error.code;
+    }
   }
 });
 
-clearButton.addEventListener("click", function () {
-  if (confirm("Delete the times on this device? The times in your file stay.")) {
-    times = times.slice(0, fileCount);
-    saveTimes();
-    showTimes();
+clearButton.addEventListener("click", async function () {
+  if (confirm("Delete all your times, online, on every device?")) {
+    try {
+      for (let d of timeDocs) {
+        await deleteDoc(d.ref);
+      }
+    } catch (error) {
+      statusText.textContent = "Could not delete: " + error.code;
+    }
   }
 });
 
@@ -186,6 +212,36 @@ downloadButton.addEventListener("click", function () {
   link.click();
 });
 
+signInButton.addEventListener("click", async function () {
+  try {
+    await signInWithEmailAndPassword(auth, emailBox.value, passwordBox.value);
+    passwordBox.value = "";
+  } catch (error) {
+    statusText.textContent = "Could not sign in: " + error.code;
+  }
+});
+
+signOutButton.addEventListener("click", function () {
+  signOut(auth);
+});
+
+onAuthStateChanged(auth, function (user) {
+  if (user) {
+    statusText.textContent = "Signed in. Your solves save online.";
+  } else {
+    statusText.textContent = "Not signed in. Sign in to save your solves.";
+  }
+});
+
+let timesQuery = query(timesCollection, orderBy("at"));
+onSnapshot(timesQuery, function (snapshot) {
+  timeDocs = snapshot.docs;
+  times = [];
+  for (let d of timeDocs) {
+    times.push(d.data().ms);
+  }
+  showTimes();
+});
+
 showScramble();
 showTimes();
-loadFileTimes();
